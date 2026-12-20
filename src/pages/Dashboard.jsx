@@ -69,9 +69,10 @@ export default function Dashboard() {
         </div>
         <div className="space-y-4 md:space-y-6">
           <ServiceBreakdown requests={requests} />
-          <PostLectureQR />
         </div>
       </div>
+
+      <PostLectureQR />
     </div>
   );
 }
