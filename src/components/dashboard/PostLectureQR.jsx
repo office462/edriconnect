@@ -16,6 +16,8 @@ const LECTURE_CODES = [
   { lecture: 'בריאות בהתאמה נשית גיל המעבר', code: 'סיכום גיל המעבר' },
   { lecture: 'בינה מלאכותית בבריאות', code: 'סיכום בינה' },
   { lecture: 'שחרור המוח הנעול', code: 'שחרור המוח הנעול' },
+  { lecture: 'הגנטיקה של האוטיזם', code: 'הגנטיקה של האוטיזם' },
+  { lecture: 'כשהמוח והסטיילינג תרפי נפגשים', code: 'סטיילינג' },
 ];
 
 export default function PostLectureQR() {
