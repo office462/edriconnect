@@ -17,7 +17,7 @@ export default function LectureCodeQRCard({ lecture, code, phone }) {
   return (
     <div className="border rounded-lg p-3 space-y-2 text-center">
       <p className="text-xs font-semibold text-foreground leading-tight">{lecture}</p>
-      <img src={qrUrl} alt={`QR ${lecture}`} className="w-28 h-28 mx-auto rounded border" />
+      <img src={qrUrl} alt={`QR ${lecture}`} className="w-32 h-32 mx-auto rounded border" />
       <p className="text-xs text-muted-foreground">הודעה: <span className="font-medium text-foreground">{message}</span></p>
       <Button variant="outline" size="sm" className="w-full gap-1 text-xs" onClick={handleCopy}>
         <Copy className="h-3 w-3" />
