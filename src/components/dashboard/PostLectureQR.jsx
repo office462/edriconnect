@@ -23,12 +23,14 @@ const LECTURE_CODES = [
 export default function PostLectureQR() {
   const [copied, setCopied] = useState(false);
 
-  const { data: settings = [] } = useQuery({
+  const { data: settings = [], isLoading } = useQuery({
     queryKey: ['system-settings-whatsapp'],
     queryFn: () => base44.entities.SystemSetting.filter({ key: 'whatsapp_number' }),
   });
 
-  const phone = settings[0]?.value || '972XXXXXXXXX';
+  // Never build a QR without a real number (old fallback '972XXXXXXXXX' produced broken QR codes).
+  const phone = String(settings.find((s) => s?.value)?.value || '').replace(/\D/g, '');
+  const phoneReady = /^972\d{8,9}$/.test(phone);
 
   const whatsappLink = `https://wa.me/${phone}?text=${encodeURIComponent(FIXED_MESSAGE)}`;
   const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(whatsappLink)}`;
@@ -38,6 +40,32 @@ export default function PostLectureQR() {
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
+
+  if (!phoneReady) {
+    return (
+      <Card>
+        <CardHeader className="pb-3">
+          <CardTitle className="text-base flex items-center gap-2">
+            <QrCode className="h-5 w-5 text-primary" />
+            ברקודים לפוסט הרצאה
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          {isLoading ? (
+            <p className="text-sm text-muted-foreground text-center py-6">טוען את מספר הוואטסאפ…</p>
+          ) : (
+            <div className="rounded-lg border border-destructive/40 bg-destructive/5 p-4 text-sm space-y-2">
+              <p className="font-semibold text-destructive">לא ניתן להציג את הברקודים כרגע</p>
+              <p className="text-muted-foreground">
+                מספר הוואטסאפ של המערכת לא נטען, ולכן הברקודים לא מוצגים — כדי שלא יישלח ברקוד בלי מספר.
+                יש לפתוח את המערכת מהקישור הרגיל ולהתחבר עם חשבון המנהלת, ולרענן את הדף.
+              </p>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+    );
+  }
 
   return (
     <Card>
