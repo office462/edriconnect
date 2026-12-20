@@ -78,7 +78,7 @@ export default function PostLectureQR() {
           ברקודים לפוסט הרצאה
         </CardTitle>
       </CardHeader>
-      <CardContent className="space-y-5">
+      <CardContent className="grid grid-cols-1 lg:grid-cols-[minmax(240px,280px)_1fr] gap-6 items-start">
         <div className="space-y-3">
           <p className="text-sm text-muted-foreground">
             <strong>ברקוד גנרי קבוע</strong> — מתאים לכל ההרצאות. הפונה סורק, הבוט מבקש את מילת הקוד שעל השקופית האחרונה, והפונה מקבל את הסיכום המתאים.
@@ -112,7 +112,7 @@ export default function PostLectureQR() {
           <p className="text-sm text-muted-foreground">
             <strong>ברקודים ייעודיים</strong> — אחד לכל הרצאה. סריקה שולחת את הסיכום ישירות, בלי שלב מילת הקוד.
           </p>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-3">
             {LECTURE_CODES.map((item) => (
               <LectureCodeQRCard key={item.code} lecture={item.lecture} code={item.code} phone={phone} />
             ))}
