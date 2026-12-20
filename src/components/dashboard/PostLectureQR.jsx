@@ -29,7 +29,10 @@ export default function PostLectureQR() {
   });
 
   // Never build a QR without a real number (old fallback '972XXXXXXXXX' produced broken QR codes).
-  const phone = String(settings.find((s) => s?.value)?.value || '').replace(/\D/g, '');
+  // Fallback: the system WhatsApp number, used only if the setting can't be read (seen on Liat's phone, 20.12.2026).
+  const FALLBACK_PHONE = '972508520296';
+  const settingPhone = String(settings.find((s) => s?.value)?.value || '').replace(/\D/g, '');
+  const phone = /^972\d{8,9}$/.test(settingPhone) ? settingPhone : (isLoading ? '' : FALLBACK_PHONE);
   const phoneReady = /^972\d{8,9}$/.test(phone);
 
   const whatsappLink = `https://wa.me/${phone}?text=${encodeURIComponent(FIXED_MESSAGE)}`;
